@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD//EN"
+        "http://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<!--
+    Archivo de configuración de Hibernate.
+    Define la conexión a MySQL, el dialecto y las entidades del proyecto.
+-->
+<hibernate-configuration>
+
+    <session-factory>
+
+        <!-- Configuración de conexión a la base de datos MySQL -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/bd_crediasist?useSSL=false&amp;serverTimezone=UTC</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password"></property>
+
+        <!-- Dialecto para MySQL -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <!-- Mostrar SQL ejecutado en consola -->
+        <property name="hibernate.show_sql">true</property>
+
+        <!-- Actualización automática del esquema -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Clases de entidad -->
+        <mapping class="com.mycompany.projecthibernate.Usuario"/>
+
+    </session-factory>
+</hibernate-configuration>
